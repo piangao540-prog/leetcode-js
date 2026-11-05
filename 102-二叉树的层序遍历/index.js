@@ -1,25 +1,32 @@
 // 102. 二叉树的层序遍历
-// 考点:二叉树 / BFS / 队列
+// 考点:队列 / BFS
 // 难度:Medium
 
-// 思路:BFS + 队列。每层开始先记 queue.length(size),只处理这一层的 size 个节点;子节点先左后右入队
-// 复杂度:时间 O(n) / 空间 O(n)
-// 注意:queue 只装节点,result 只装层,level 只装值;空树返回 []
+// 题目:返回逐层的节点值,每一层一个数组
+// 示例:[3,9,20,null,null,15,7] → [[3],[9,20],[15,7]]
+// 节点结构:{ val, left, right }
+
+// 思路:
+
+// 复杂度:
 
 var levelOrder = function (root) {
     if (!root) return []
-    const result = []
+
+    const results = []
     const queue = [root]
-    while (queue.length) {
-        const size = queue.length
-        const level = []
-        for (let i = 0; i < size; i++) {
+
+    while (queue.length > 0) {
+        const n = queue.length
+        const lever = []
+
+        for (let i = 0; i < n; i++) {
             const node = queue.shift()
-            level.push(node.val)
+            lever.push(node.val)
             if (node.left) queue.push(node.left)
             if (node.right) queue.push(node.right)
         }
-        result.push(level)
+        results.push(lever)
     }
-    return result
+    return results
 };
