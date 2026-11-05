@@ -2,37 +2,40 @@
 // 考点:栈 / 队列
 // 难度:Easy
 
-// 思路:两个栈,输入栈只管进,输出栈只管出;输出栈空时把输入栈整体倒过来(顺序反转),队首就变成输出栈栈顶;只在空时倒,摊还 O(1)
-// 复杂度:push O(1) / pop、peek 摊还 O(1) / 空间 O(n)
-// 注意:peek 是 length - 1,别越界;empty 要两个栈都空
+// 题目:只用两个栈实现队列
+// push(x) 入队 / pop() 出队并返回 / peek() 返回队头 / empty() 是否为空
+
+// 思路:
+
+// 复杂度:
 
 var MyQueue = function () {
-    this.instack = []
-    this.outstack = []
+    this.in = []
+    this.out = []
 };
 
 MyQueue.prototype.push = function (x) {
-    this.instack.push(x)
+    this.in.push(x)
 };
 
 MyQueue.prototype.pop = function () {
-    if (this.outstack.length === 0) {
-        while (this.instack.length) {
-            this.outstack.push(this.instack.pop())
+    if(this.out.length === 0){
+        while(this.in.length > 0){
+            this.out.push(this.in.pop())
         }
     }
-    return this.outstack.pop()
+    return this.out.pop()
 };
 
 MyQueue.prototype.peek = function () {
-    if (this.outstack.length === 0) {
-        while (this.instack.length) {
-            this.outstack.push(this.instack.pop())
+    if (this.out.length === 0) {
+        while (this.in.length > 0) {
+            this.out.push(this.in.pop())
         }
     }
-    return this.outstack[this.outstack.length - 1]
+    return this.out[this.out.length - 1]
 };
 
 MyQueue.prototype.empty = function () {
-    return this.instack.length === 0 && this.outstack.length === 0
+    return this.in.length === 0 && this.out.length === 0
 };
