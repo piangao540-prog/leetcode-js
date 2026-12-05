@@ -77,8 +77,8 @@ Day 14(周末):
 ### 第 3 周:二分 / 排序 / 回溯 / 贪心 / DP 入门
 
 Day 15(二分基础):
-- [ ] [35. 搜索插入位置](https://leetcode.cn/problems/search-insert-position/)
-- [ ] [69. x 的平方根](https://leetcode.cn/problems/sqrtx/)
+- [x] [35. 搜索插入位置](https://leetcode.cn/problems/search-insert-position/)
+- [x] [69. x 的平方根](https://leetcode.cn/problems/sqrtx/)
 
 Day 16(二分进阶):
 - [ ] [33. 搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array/)
